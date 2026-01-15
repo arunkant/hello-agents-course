@@ -8,6 +8,11 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+from colorama import Fore, Back, Style, init
+
+# Initialize colorama (especially important for Windows)
+init(autoreset=True)
+
 
 AGENT_SYSTEM_PROMPT = """
 You are an intelligent travel assistant. Your task is to analyze user rqeuests and use available tools to solve problems step by step.
@@ -122,7 +127,7 @@ if __name__ == "__main__":
         base_url=BASE_URL
     )
 
-    user_prompt = "Hello, please help me check today's weather in Tokyo, and then recommend a suitable tourist attraction based on the weather."
+    user_prompt = "Hello, please help me check today's weather in Singapore, and then recommend a suitable tourist attraction based on the weather."
     prompt_history = [f"user request: {user_prompt}"]
     print(f"user input: {user_prompt}")
 
@@ -142,7 +147,7 @@ if __name__ == "__main__":
         action_str = action_match.group(1).strip()
         if action_str.startswith('finish'):
             final_answer = re.search(r'finish\(answer="(.*)"\)', action_str, re.DOTALL).group(1)
-            print(f"Task compeleted, final answer: {final_answer}")
+            print(Fore.RED + f"Task compeleted, final answer: {final_answer}")
             break
 
         tool_name = re.search(r"(\w+)\(", action_str).group(1)
